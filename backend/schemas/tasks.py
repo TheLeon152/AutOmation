@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 
-from backend.schemas.meeting import CategoryRead
+from schemas.meeting import CategoryRead
 
 class TaskCreate(BaseModel):
     title: str

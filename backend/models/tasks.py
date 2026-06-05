@@ -4,6 +4,7 @@ from sqlalchemy import Integer, String, DateTime, ForeignKey, Boolean, Float
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from models.focus_block import FocusBlock
 from database import Base
 
 class Task(Base):
@@ -52,3 +53,7 @@ class Task(Base):
     )
 
     category = relationship("Category", back_populates="tasks")
+    focus_blocks: Mapped[list["FocusBlock"]] = relationship(
+        "FocusBlock",
+        back_populates="task"
+    )

@@ -13,3 +13,6 @@ class CategoryRead(BaseModel):
 
     """ class Config:
         orm_mode = True """
+    
+class CategoryCreate(CategoryBase):
+    pass
