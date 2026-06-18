@@ -20,3 +20,7 @@ def create_task(task: TaskCreate, db: Session = Depends(get_db)):
 @router.get("/", response_model=list[TaskRead])
 def get_tasks(db: Session = Depends(get_db)) -> list[TaskRead]:
     return task_service.get_tasks(db)
+
+@router.delete("/{task_id}")
+def delete_task(task_id: int, db: Session = Depends(get_db)):
+    task_service.delete_task(task_id, db)

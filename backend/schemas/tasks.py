@@ -7,9 +7,9 @@ class TaskCreate(BaseModel):
     title: str
     description: str | None = None
     deadline: datetime | None = None
-    estimated_progress: float = 0.0
-    cognitave_load: float = 0.0
-    estimated_time: float = 0.0
+    estimated_progress: float | None = 0.0
+    cognitave_load: float | None = 0.0
+    estimated_time: float | None = 0.0
     category_id: int
 
 class TaskUpdate(BaseModel):

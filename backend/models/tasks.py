@@ -21,9 +21,10 @@ class Task(Base):
         index=True
     )
 
-    description: Mapped[str] = mapped_column(
+    description: Mapped[str | None] = mapped_column(
         String,
-        index=True
+        index=True,
+        nullable=True
     )
 
     deadline: Mapped[datetime | None] = mapped_column(
@@ -32,24 +33,28 @@ class Task(Base):
         nullable=True
     )
 
-    estimated_progress: Mapped[float] = mapped_column(
+    estimated_progress: Mapped[float | None] = mapped_column(
         Float,
-        default=0.0
+        default=0.0,
+        nullable=True
     )
 
-    cognitave_load: Mapped[float] = mapped_column(
+    cognitave_load: Mapped[float | None] = mapped_column(
         Float,
-        default=0.0
+        default=0.0,
+        nullable=True
     )
 
-    estimated_time: Mapped[float] = mapped_column(
+    estimated_time: Mapped[float | None] = mapped_column(
         Float,
-        default=0.0
+        default=0.0,
+        nullable=True
     )
 
     category_id: Mapped[int] = mapped_column(
         Integer,
-        ForeignKey("categories.id")
+        ForeignKey("categories.id", ondelete="SET NULL"),
+        nullable=True
     )
 
     category = relationship("Category", back_populates="tasks")

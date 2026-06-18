@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from schemas.meeting import MeetingCreate, MeetingRead
+from models.meeting import Meeting
+from schemas.meeting import MeetingCreate, MeetingRead, MeetingUpdate
 from services import meeting_service
 from database import get_db
 
@@ -29,14 +30,29 @@ def get_meeting(meeting_id: int, db: Session = Depends(get_db)) -> MeetingRead:
 
     return meeting
 
-@router.put("/{meeting_id}")
-def update_meeting(meeting_id: int, meeting: MeetingCreate, db: Session = Depends(get_db)) -> MeetingRead:
-    updated_meeting = meeting_service.update_meeting(meeting_id, meeting, db)
+@router.patch("/{meeting_id}")
+def update_meeting(meeting_id: int, update: MeetingUpdate, db: Session = Depends(get_db)):
+    print("in update Meeting")
 
-    if updated_meeting is None:
+    meeting = db.query(Meeting).filter(Meeting.id == meeting_id).first()
+
+    if not meeting:
+        print("did not find meeting")
         raise HTTPException(status_code=404, detail="Meeting not found")
+    
+    print("found meeting")
+    
+    update_data = update.model_dump(exclude_unset=True, exclude_none=True)
 
-    return updated_meeting
+    for key, value in update_data.items():
+        setattr(meeting, key, value)
+
+    print("about to commit and refresh")
+
+    db.commit()
+    db.refresh(meeting)
+
+    return meeting
 
 @router.delete("/{meeting_id}")
 def delete_meeting(meeting_id: int, db: Session = Depends(get_db)):

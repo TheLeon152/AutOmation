@@ -1,0 +1,333 @@
+
+:root {
+    --border: #d0d7de;
+    --border-focus: #4f46e5;
+
+    --bg: #ffffff;
+    --bg-muted: #f6f8fa;
+
+    --text: #111827;
+    --text-muted: #6b7280;
+
+    --radius: 6px;
+    --padding: 6px;
+    --font-size: 13px;
+}
+
+.ui-input {
+    width: 100%;
+    padding: var(--padding);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--font-size);
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    transition: border 0.15s ease;
+}
+
+.ui-input-small {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    transition: border 0.15s ease;
+
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+.ui-input-medium {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    transition: border 0.15s ease;
+
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.ui-input-large {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    transition: border 0.15s ease;
+
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.ui-input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 1px var(--border-focus);
+}
+
+.ui-lable {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--font-size);
+    color: var(--text-muted);
+}
+
+.ui-field {
+    margin-bottom: 12px;
+}
+
+.ui-button {
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size);
+    background: var(--border-focus);
+    color: #fff;
+    transition: opacity 0.15s ease;
+}
+
+.ui-button:hover {
+    opacity: 0.9;
+}
+
+.ui-button.secondary {
+    background: var(--bg-muted);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+
+
+
+
+.time-slider-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: Inter, sans-serif;
+}
+
+.time-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.time-slider-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.time-slider-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+.time-slider {
+  width: 100%;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #6366f1 var(--progress),
+    #e5e7eb var(--progress)
+  );
+}
+
+/* Chrome / Safari */
+.time-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.time-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Firefox */
+.time-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+}
+
+.time-slider-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.time-input {
+  width: 70px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+}
+
+.time-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+
+
+
+.range-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: Inter, sans-serif;
+}
+
+/* .range-header {
+  display: flex;
+  justify-content: center;
+} */
+.range-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.range-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* .range-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+} */
+.range-value {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.range-slider-wrapper {
+  position: relative;
+  height: 40px;
+}
+
+/* Highlight between handles */
+.range-highlight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 8px;
+  background: #6366f1;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Base slider */
+.range-slider {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+
+  /* 🔥 wichtig: verhindert Subpixel drift */
+  width: calc(100% + 1px);
+}
+
+/* Make thumbs interactive */
+.range-slider::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+
+  /* 🔥 WICHTIG: Zentrierung */
+  transform: translateY(-0px);
+}
+
+.range-slider::-moz-range-thumb {
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+}
+
+.range-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  background: transparent;
+}
+
+.range-slider::-moz-range-track {
+  height: 8px;
+  background: transparent;
+}
+
+/* layer order */
+.start {
+  z-index: 2;
+}
+
+.end {
+  z-index: 3;
+}
+
+.range-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+}

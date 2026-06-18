@@ -1,4 +1,4 @@
-from sqlalchemy import Integer, String
+from sqlalchemy import ForeignKey, Integer, String, Float
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.meeting import Meeting
@@ -13,10 +13,28 @@ class Category(Base):
 
     tasks: Mapped[list["Task"]] = relationship(
         "Task",
-        back_populates="category"
+        back_populates="category",
+        passive_deletes=True
     )
 
     meetings: Mapped[list["Meeting"]] = relationship(
         "Meeting",
         back_populates="category"
     )
+
+class ContextSwitch(Base):
+    __tablename__ = "contextswitch"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+
+    from_id: Mapped[int] = mapped_column(
+        ForeignKey("categories.id"),
+        index=True
+    )
+
+    to_id: Mapped[int] = mapped_column(
+        ForeignKey("categories.id"),
+        index=True
+    )
+
+    weight: Mapped[float] = mapped_column(Float)

@@ -15,4 +15,9 @@ class CategoryRead(BaseModel):
         orm_mode = True """
     
 class CategoryCreate(CategoryBase):
-    pass
+    name: str
+
+class SetContextSwitch(BaseModel):
+    from_id: int
+    to_id: int
+    value: float

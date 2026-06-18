@@ -1,28 +1,16 @@
-from sqlalchemy import Integer, Time
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import Column, Integer, Time, UniqueConstraint
 
 from database import Base
 
 class WorkingHours(Base):
     __tablename__ = "working_hours"
-
-    id: Mapped[int] = mapped_column(
-        Integer,
-        primary_key=True,
-        index=True
+    __table_args__ = (
+        UniqueConstraint("weekday", name="uq_working_hours_weekday"),
     )
 
-    day_of_week: Mapped[int] = mapped_column(
-        Integer,
-        index=True
-    )
+    id = Column(Integer, primary_key=True, index=True)
 
-    start_time: Mapped[Time] = mapped_column(
-        Time,
-        index=True
-    )
+    weekday = Column(Integer, index=True, nullable=False)  # 0-4 (Mo–Fr)
 
-    end_time: Mapped[Time] = mapped_column(
-        Time,
-        index=True
-    )
+    start_time = Column(Time, nullable=False)
+    end_time = Column(Time, nullable=False)

@@ -1,0 +1,59 @@
+.checkboxWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.customBox {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #cbd5e1;
+  background-color: white;
+  display: inline-block;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Checked state */
+.input:checked + .customBox {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.input:checked + .customBox::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Hover */
+.checkboxWrapper:hover .customBox {
+  border-color: #2563eb;
+}
+
+/* Disabled */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.label {
+  line-height: 1;
+}

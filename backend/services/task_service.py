@@ -25,3 +25,10 @@ def create_task(task: TaskCreate, db: Session = Depends(get_db)):
 
 def get_tasks(db: Session = Depends(get_db)) -> list[Task]:
     return db.query(Task).all()
+
+def delete_task(task_id: int, db: Session = Depends(get_db)):
+    task = db.query(Task).filter(Task.id == task_id).first()
+
+    if task:
+        db.delete(task)
+        db.commit()

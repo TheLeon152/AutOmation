@@ -1,19 +1,16 @@
 from datetime import time
 from pydantic import BaseModel
+from typing import Dict
 
-class WorkingHoursCreate(BaseModel):
-    weekday: int
+class WorkingHoursDay(BaseModel):
     start_time: time
     end_time: time
 
-class WorkingHoursUpdate(BaseModel):
-    weekday: int
-    start_time: time
-    end_time: time
+class WorkingHoursWeekUpdate(BaseModel):
+    week: Dict[int, WorkingHoursDay]
 
 class WorkingHoursRead(BaseModel):
     id: int
-    
     weekday: int
     start_time: time
     end_time: time
