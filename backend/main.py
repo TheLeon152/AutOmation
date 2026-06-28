@@ -1,16 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from models import tasks
-from database import engine, Base
+from infrastructure.persistence.database import engine, Base
 
-from models import category, focus_block, working_hours, meeting
-
-from api.task_router import router as task_router
-from api.category_router import router as category_router
-from api.focus_block_router import router as focus_block_router
-from api.meeting_router import router as meeting_router
-from api.working_hours_router import router as working_hours_router
+from api.routes.task_router import router as task_router
+from api.routes.category_router import router as category_router
+from api.routes.focus_block_router import router as focus_block_router
+from api.routes.meeting_router import router as meeting_router
+from api.routes.working_hours_router import router as working_hours_router
 
 app = FastAPI()
 
